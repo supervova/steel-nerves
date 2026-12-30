@@ -5,14 +5,21 @@
     /* #region: BRAND                                                           */
     /* ------------------------------------------------------------------------ */
 
-    --color-brand-darker: hsl(var(--h) var(--s) 32%);
-    --color-brand-dark: hsl(var(--h) var(--s) 40%);
-    --color-brand-shade: hsl(var(--h) var(--s) 47%);
+    --color-brand-darker: var(--color-brand-dark);
+    --color-brand-dark: #094f81;
+    --color-brand-shade: #0a5a94;
 
-    --color-brand-tint: hsl(var(--h) var(--s) 67%);
-    --color-brand-light: hsl(var(--h) var(--s) 86%);
-    --color-brand-lighter: hsl(var(--h) var(--s) 94%);
-    --color-brand-min: hsl(var(--h) var(--s) 98%);
+    --color-brand-tint: #0d72ba;
+    --color-brand-light: #37a3f1;
+    --color-brand-lighter: #91cdf7;
+    --color-brand-min: #d9eefc;
+
+    --color-accent: #f2bc3d;
+    --color-accent-02: #f0572d;
+    --color-accent-02-tint: #f7a088;
+    --color-decorative: #717c84;
+    --color-decorative-dark: #464e53;
+    --color-decorative-light: #cbcfd2;
 
     --color-bg-brand: var(--color-brand-lighter);
     --color-text-brand: var(--color-brand-darker);
@@ -26,15 +33,17 @@
     /* #region: BACKGROUNDS                                                     */
     /* ------------------------------------------------------------------------ */
 
-    --color-bg: hsl(var(--h) var(--s-03) 94%);
-    --color-bg-02: hsl(var(--h) var(--s-03) 90%);
-    --color-bg-z1: var(--color-light-max);
+    --color-bg: #f1f2f3;
+    --color-bg-02: #f9fafa;
+    --color-bg-alpha: #f1f2f3d6;
+    --color-bg-02-alpha: #f5f5f5eb;
+    --color-bg-z1: var(--color-bg);
     --color-bg-z2: var(--color-bg-z1);
     --color-bg-z3: var(--color-bg-z1);
-    --color-bg-inverse: hsl(var(--h) var(--s-min) 20%);
+    --color-bg-inverse: var(--color-text);
 
-    --color-fill: hsl(var(--h) var(--s-min) 10% / 0.03);
-    --color-fill-tint: hsl(var(--h) var(--s-min) 99% / 0.16);
+    --color-fill: #13151608;
+    --color-fill-tint: #ffffff08;
     --color-fill-interactive: var(--color-brand-tint);
     --color-backdrop: hsl(var(--h) var(--s-min) 10% / 0.5);
 
@@ -44,12 +53,12 @@
     /* #region: INKS                                                            */
     /* ------------------------------------------------------------------------ */
 
-    --color-text: hsl(var(--h) var(--s-min) 20%);
-    --color-text-02: hsl(var(--h) var(--s-min) 40%);
-    --color-text-03: hsl(var(--h) var(--s-min) 51%);
-    --color-icon: var(--color-text-03);
+    --color-text: #2f3437;
+    --color-text-02: #596269;
+    --color-text-03: #8e989f;
+    --color-icon: var(--color-text-02);
     --color-border-bold: hsl(var(--color-shadow) / 0.12);
-    --color-border: hsl(var(--color-shadow) / 0.08);
+    --color-border: #13151617;
 
     --color-link: var(--color-brand-dark);
     --color-link-hover: color-mix(in oklab, var(--color-link) 85%, var(--color-light-max));
@@ -62,20 +71,20 @@
     /* #region: FEEDBACK                                                        */
     /* ------------------------------------------------------------------------ */
 
-    --color-negative: hsl(var(--h-red) var(--s) 73%);
-    --color-bg-negative: hsl(var(--h-red) var(--s) 94%);
-    --color-text-negative: hsl(var(--h-red) var(--s) 44%);
-    --color-text-02-negative: hsl(var(--h-red) var(--s) 60%);
+    --color-negative: #f0572d;
+    --color-bg-negative: #ffe6e5;
+    --color-text-negative: #d60700;
+    --color-text-02-negative: #ff3a33;
 
-    --color-warning: hsl(var(--h-yellow) var(--s) 46%);
-    --color-bg-warning: hsl(var(--h-yellow) var(--s) 84%);
-    --color-text-warning: hsl(var(--h-yellow) var(--s) 22%);
-    --color-text-02-warning: hsl(var(--h-yellow) var(--s) 29%);
+    --color-warning: #e7eb00;
+    --color-bg-warning: #fdff80;
+    --color-text-warning: #737500;
+    --color-text-02-warning: #919400;
 
-    --color-positive: hsl(var(--h-green) var(--s) 39%);
-    --color-bg-positive: hsl(var(--h-green) var(--s) 83%);
-    --color-text-positive: hsl(var(--h-green) var(--s) 25%);
-    --color-text-02-positive: hsl(var(--h-green) var(--s) 32%);
+    --color-positive: #00c703;
+    --color-bg-positive: #b8ffb9;
+    --color-text-positive: #007a02;
+    --color-text-02-positive: #009e03;
 
     --color-focus: color-mix(in srgb, var(--color-brand) 55%, transparent);
 

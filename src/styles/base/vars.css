@@ -17,9 +17,9 @@
     --s-03: 32%; /* Additional saturation level for backgrounds. */
     --s-min: 8%;
 
-    --h: 220;
-    --s: 12%;
-    --l: 45%;
+    --h: 205;
+    --s: 87%;
+    --l: 36%;
 
     /* Shared */
     --color-brand: hsl(var(--h) var(--s) var(--l));
@@ -117,15 +117,19 @@
     --font-family-mono:
       ui-monospace, SFMono-Regular, Monaco, Consolas, 'Andale Mono', monospace,
       var(--font-family-emoji);
-    --font-family-base: var(--font-family-sans), var(--font-family-emoji);
-    --font-family-titles: var(--font-family-base);
+    --font-family-base:
+      'IBM Plex Sans Condensed', var(--font-family-sans), var(--font-family-emoji);
+    --font-family-titles:
+      'Bebas Neue Web', 'Bebas Fallback Impact', 'Bebas Fallback Arial Narrow',
+      'Bebas Fallback Arial', var(--font-family-sans);
+    --font-family-h3: var(--font-family-base);
 
     --font-weight-base: 400;
     --font-weight-strong: 500;
 
     /* Mobile first; pxtorem will convert px values */
     --font-size-display: 34px;
-    --font-weight-display: var(--font-weight-base);
+    --font-weight-display: 700;
     --letter-spacing-display: 0;
     --line-height-display: calc(40 / 34);
 
@@ -141,17 +145,17 @@
 
     --font-size-h3: var(--font-size-base);
     --font-weight-h3: var(--font-weight-strong);
-    --letter-spacing-h3: var(--letter-spacing-base);
+    --letter-spacing-h3: 0.15px;
     --line-height-h3: var(--line-height-base);
 
     --font-size-base: 17px;
     --letter-spacing-base: 0;
     --line-height-base: calc(24 / 17);
 
-    --font-size-body-sm: 15px;
+    --font-size-body-sm: 14px;
     --font-weight-body-sm: 400;
-    --letter-spacing-body-sm: 0;
-    --line-height-body-sm: calc(20 / 15);
+    --letter-spacing-body-sm: 0.2px;
+    --line-height-body-sm: calc(20 / 14);
 
     --font-size-caption: 12px;
     --font-weight-caption: 400;
@@ -161,26 +165,22 @@
     --letter-spacing-caps: 0.5px;
 
     @media (--tablet) {
-      --font-size-title: 48px;
-      --font-weight-title: 350;
+      --font-size-title: 64px;
       --letter-spacing-title: -0.5px;
-      --line-height-title: calc(56 / 48);
+      --line-height-title: calc(72 / 64);
 
-      --font-size-display: var(--font-size-title);
-      --font-weight-display: var(--font-weight-title);
-      --letter-spacing-display: var(--letter-spacing-title);
-      --line-height-display: var(--line-height-title);
+      --font-size-display: 99px;
+      --letter-spacing-display: -2px;
+      --line-height-display: calc(104 / 99);
 
-      --font-size-h2: 32px;
-      --line-height-h2: calc(40 / 32);
+      --font-size-h2: 41px;
+      --line-height-h2: calc(48 / 41);
 
-      --font-size-h3: 24px;
-      --line-height-h3: calc(32 / 24);
-    }
-
-    @media (--tablet-l) {
-      --font-size-display: 64px;
-      --line-height-display: calc(72 / 64);
+      --font-family-h3: var(--font-family-titles);
+      --font-size-h3: 26px;
+      --font-weight-h3: var(--font-weight-base);
+      --letter-spacing-h3: 1px;
+      --line-height-h3: calc(32 / 26);
     }
 
     /* #endregion */

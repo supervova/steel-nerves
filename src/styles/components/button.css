@@ -21,7 +21,7 @@
     --button-gap: var(--size-1);
 
     --button-font-size: var(--font-size-caption);
-    --button-font-weight: 600;
+    --button-font-weight: var(--font-weight-strong);
     --button-letter-spacing: 0.3px;
     --button-line-height: 1;
     --button-decoration-hover: none;

@@ -39,7 +39,7 @@
 
 - Стек: Astro SSG + CSS/PostCSS/LSD + TypeScript + Vanilla JS. CMS не подключена.
 - Палитра: `--h: 205`, `--s: 87%`, `--l: 36%` в src/styles/base/vars.css.
-- Шрифты: локальный Bebas Neue с кириллицей подключён через @font-face в src/styles/base/fonts.css, font-display: swap, системный fallback. Основное начертание Display и h1–h6 — Bold 700; Regular 400 доступен для явного использования. Основной текст — системный sans-serif. Файлы WOFF2 хранятся в src/assets/fonts и попадают в dist через CSS-ссылки и сборщик Vite.
+- Шрифты по макетам от 30 декабря 2026 г. Основной текст — IBM Plex Sans Condensed 400/500, включая замену 700 на 500. Заголовки Title и H2 — Bebas Neue 400, H3 до 768 px — IBM Plex Sans Condensed 500, далее Bebas Neue 400. Display — Bebas Neue 700. [Подключение и оптимизация](docs/ui/foundations/web-fonts.md).
 - Авторство: только `rel="author"` со ссылкой на заполненный public/humans.txt; содержимое сохранено.
 - Контент: главная и 404 — технические скелеты на русском языке. Публичные тексты и фирменный favicon — отдельная задача.
 - CMS, обработчик форм, поиск, аналитика, хостинг, управление контентом через ИИ и публикация не настроены.

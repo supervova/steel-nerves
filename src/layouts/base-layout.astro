@@ -1,6 +1,6 @@
 ---
 import '../styles/main.css';
-import headingFont from '../assets/fonts/bebas-neue-cyr-bold.woff2?url';
+import headingFont from '../assets/fonts/bebas-neue-cyr.woff2?url';
 
 interface Props {
   title?: string;
@@ -9,7 +9,7 @@ interface Props {
   bodyClass?: string;
   noIndex?: boolean;
 }
-const { title = 'Стальные нервы', description = 'Металлообработка и изготовление металлоконструкций с производством в Санкт-Петербурге и доставкой в Москву и Московскую область', canonical, bodyClass, noIndex = false } = Astro.props;
+const { title = 'Железные нервы', description = 'Металлообработка и изготовление металлоконструкций с производством в Санкт-Петербурге и доставкой в Москву и Московскую область', canonical, bodyClass, noIndex = false } = Astro.props;
 const language = 'ru';
 const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 ---

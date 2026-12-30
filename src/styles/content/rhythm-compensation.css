@@ -7,8 +7,8 @@
     --padding-top-display: 0;
     --padding-bottom-display: 0;
 
-    --padding-top-title: 1px;
-    --padding-bottom-title: 7px;
+    --padding-top-title: 5px;
+    --padding-bottom-title: 3px;
 
     --padding-top-h2: 4px;
     --padding-bottom-h2: 4px;
@@ -29,22 +29,17 @@
     --padding-bottom-li: 10px;
 
     @media (--tablet) {
-      --padding-top-display: 3px;
-      --padding-bottom-display: 5px;
+      --padding-top-display: 5px;
+      --padding-bottom-display: 3px;
 
-      --padding-top-title: 3px;
-      --padding-bottom-title: 5px;
+      --padding-top-title: 2px;
+      --padding-bottom-title: 6px;
 
       --padding-top-h2: 1px;
       --padding-bottom-h2: 7px;
 
       --padding-top-h3: 7px;
       --padding-bottom-h3: 1px;
-    }
-
-    @media (--tablet-l) {
-      --padding-top-display: 5px;
-      --padding-bottom-display: 3px;
     }
   }
 

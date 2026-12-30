@@ -31,9 +31,7 @@
   h1,
   .h1,
   h2,
-  .h2,
-  h3,
-  .h3 {
+  .h2 {
     font-family: var(--font-family-titles);
   }
 
@@ -68,6 +66,8 @@
   h3,
   .h3 {
     @mixin text-format h3;
+
+    font-family: var(--font-family-h3);
 
     margin-top: 0;
     margin-bottom: var(--margin-bottom-h3, var(--spacer-sm));
