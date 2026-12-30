@@ -1,0 +1,13 @@
+@layer components.ui {
+  .badge {
+    @mixin text-format body-sm;
+    --padding-top-body-sm: 6px;
+    --padding-bottom-body-sm: 6px;
+
+    background: var(--color-brand-tint);
+    border-radius: var(--radius-pill);
+    color: var(--color-brand-lighter);
+    padding-inline: var(--size-1h);
+    min-height: var(--size-4);
+  }
+}

@@ -1,0 +1,95 @@
+/* -------------------------------------------------------------------------- */
+/* #region: FONT FACES                                                         */
+/* -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Bebas Neue Web';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../assets/fonts/bebas-neue-cyr.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bebas Neue Web';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../assets/fonts/bebas-neue-cyr-bold.woff2') format('woff2');
+}
+
+/* #endregion */
+
+/* -------------------------------------------------------------------------- */
+/* #region: LOCAL FALLBACKS                                                    */
+/* -------------------------------------------------------------------------- */
+
+/* Width scales use a least-squares fit over ten Russian heading samples.
+   Vertical overrides match Bebas Neue's 750/-250/0 metrics at 1000 units/em. */
+@font-face {
+  font-family: 'Bebas Fallback Impact';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Impact');
+  size-adjust: 78.26%;
+  ascent-override: 95.84%;
+  descent-override: 31.95%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bebas Fallback Impact';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Impact');
+  size-adjust: 79.35%;
+  ascent-override: 94.52%;
+  descent-override: 31.51%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bebas Fallback Arial Narrow';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial Narrow'), local('ArialNarrow');
+  size-adjust: 89.03%;
+  ascent-override: 84.24%;
+  descent-override: 28.08%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bebas Fallback Arial Narrow';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Arial Narrow Bold'), local('ArialNarrow-Bold');
+  size-adjust: 84.32%;
+  ascent-override: 88.94%;
+  descent-override: 29.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bebas Fallback Arial';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 73.05%;
+  ascent-override: 102.67%;
+  descent-override: 34.22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bebas Fallback Arial';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 69.17%;
+  ascent-override: 108.42%;
+  descent-override: 36.14%;
+  line-gap-override: 0%;
+}
+
+/* #endregion */

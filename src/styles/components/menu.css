@@ -1,0 +1,156 @@
+@layer components.ui {
+  /* ------------------------------------------------------------------------ */
+  /* #region: BASE                                                            */
+  /* ------------------------------------------------------------------------ */
+
+  /*
+   * Use `.menu-item` when `.menu` is inside `<nav>`, or ARIA `role="menu"` /
+   * `role="menuitem"` when used as an action menu.
+   */
+
+  .menu {
+    --menu-current-bg: var(--color-fill);
+    --menu-color: var(--color-text-02);
+    --menu-padding: var(--size-2);
+
+    --menu-font-size: var(--font-size-base);
+    --menu-font-weight: 400;
+    --menu-letter-spacing: var(--letter-spacing-base);
+    --menu-line-height: var(--line-height-base);
+
+    --menu-item-padding-x: var(--size-2);
+    --menu-item-padding-y: var(--size-1);
+
+    --menu-item-min-height: var(--size-5);
+
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    margin: 0;
+    padding: var(--menu-padding);
+    width: max-content;
+    min-width: var(--width-sm);
+    max-width: var(--width-base);
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: CHILDREN                                                        */
+  /* ------------------------------------------------------------------------ */
+
+  @scope (.menu) {
+    /* #region: MENU ITEMS */
+
+    li {
+      color: var(--menu-color);
+      display: block;
+      padding: 0;
+      width: 100%;
+
+      &::before {
+        content: none;
+      }
+
+      @media (--tablet) {
+        &:not(:last-child) {
+          margin-bottom: var(--size-half);
+        }
+      }
+    }
+
+    /* Use class for placeholders / pseudo items and role for `a` or `button` */
+    .menu-item,
+    [role='menuitem'] {
+      background: transparent;
+      border-radius: var(--button-radius, var(--radius-base));
+      color: var(--menu-color);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: var(--size-1h);
+      justify-content: start;
+      font-size: var(--menu-font-size);
+      font-weight: var(--menu-font-weight);
+      letter-spacing: var(--menu-letter-spacing);
+      line-height: var(--menu-line-height);
+      text-align: start;
+      text-decoration: none;
+      text-transform: none;
+      padding: var(--menu-item-padding-y) var(--menu-item-padding-x);
+      outline: 0;
+      position: relative;
+      touch-action: manipulation;
+      transition:
+        background var(--duration-fast) var(--easing-base),
+        color var(--duration-fast) var(--easing-base);
+      user-select: none;
+      width: 100%;
+      height: auto;
+      min-height: var(--menu-item-min-height);
+
+      &:is(:active, :focus-visible, [aria-current]) {
+        background-color: var(--menu-current-bg);
+        text-decoration: none;
+      }
+
+      &[aria-current] {
+        cursor: default;
+        pointer-events: none;
+      }
+
+      &[disabled],
+      &.is-disabled {
+        cursor: default;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      @media (--can-hover) {
+        &:hover {
+          background-color: var(--menu-current-bg);
+        }
+      }
+    }
+
+    /* #endregion */
+
+    /* #region: MENU ITEM DESCENDANTS */
+
+    .label {
+      @mixin text-truncate;
+
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .icon {
+      flex-shrink: 0;
+    }
+
+    /* #endregion */
+
+    /* #region: MENU ITEM MODIFIERS */
+
+    :is(.menu-item-icon-start, .menu-item-icons) {
+      padding-inline-start: calc(var(--menu-item-padding-x) - var(--size-half));
+    }
+
+    :is(.menu-item-icon-end, .menu-item-icons) {
+      padding-inline-end: calc(var(--menu-item-padding-x) - var(--size-half));
+    }
+
+    /* #endregion */
+
+    /* #region: DIVIDER */
+
+    .divider {
+      border-top: 1px solid var(--color-border);
+      height: 0;
+    }
+
+    /* #endregion */
+  }
+
+  /* #endregion */
+}

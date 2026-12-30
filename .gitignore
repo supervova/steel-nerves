@@ -1,0 +1,90 @@
+# -------------------------------
+# Working stuff
+# -------------------------------
+
+*.tmp
+*~.*
+.obsidian/
+.vault-nickname
+src~/
+
+# Local AI development skills
+/.agents/skills/*
+
+# Client-facing skills
+!/.agents/skills/project-context/
+!/.agents/skills/content-management/
+!/.agents/skills/content-writing/
+
+# -------------------------------
+# Build / runtime
+# -------------------------------
+.cache/
+.eslintcache
+.tmp/
+dist/
+/public/assets/icons/sprite.svg
+/public/assets/.css-build-*/
+
+# -------------------------------
+# Generated types
+# -------------------------------
+.astro/
+
+# -------------------------------
+# Package managers
+# -------------------------------
+*.tgz
+.pnpm-store/
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+
+# -------------------------------
+# Environment variables
+# -------------------------------
+.env
+.env.*
+!.env.example
+
+# -------------------------------
+# Logs / backups
+# -------------------------------
+*.bak
+*.log
+*.swp
+.stylelintcache
+backup/
+logs/
+
+# -------------------------------
+# Editors / IDE
+# -------------------------------
+.vscode/
+
+# -------------------------------
+# Test artifacts
+# -------------------------------
+.nyc_output/
+blob-report/
+coverage/
+output/
+playwright-report/
+test-results/
+
+# -------------------------------
+# OS / system files
+# -------------------------------
+$RECYCLE.BIN/
+.DS_Store
+.DocumentRevisions-V100
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+._*
+.com.apple.timemachine.donotpresent
+.fseventsd
+Desktop.ini
+Thumbs.db
+ehthumbs.db

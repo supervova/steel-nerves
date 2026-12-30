@@ -1,0 +1,31 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  name: string;
+  legend: string;
+  options: Option[];
+  value?: string;
+  required?: boolean;
+  hideLegend?: boolean;
+}
+
+const { name, legend, options, value, required = false, hideLegend = false } = Astro.props;
+---
+
+<fieldset class="tablist">
+  <legend class:list={[hideLegend && 'visually-hidden']}>{legend}</legend>
+  <div>
+    {options.map((option) => (
+      <label>
+        <input type="radio" name={name} value={option.value} checked={option.value === value} required={required} />
+        <span>
+          <slot name={`label-${option.value}`}>{option.label}</slot>
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,33 @@
+@layer components.ui {
+  /* ---------------------------------------------------------------------- */
+  /* #region: MODIFIERS                                                     */
+  /* ---------------------------------------------------------------------- */
+
+  /* Square badge on the brand tint; extend it with --icon-badge-bg and --icon-badge-stroke */
+  .icon-badge-tint {
+    --icon-badge-bg: var(--color-brand-tint);
+    --icon-badge-radius: var(--radius-base);
+    --icon-badge-stroke: var(--color-brand-lighter);
+
+    background: var(--icon-badge-bg);
+  }
+
+  .icon-badge-dark {
+    --icon-badge-bg: var(--color-text-02);
+    --icon-badge-stroke: var(--color-brand-light);
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  @scope (.icon-badge-tint) {
+    .icon {
+      --icon-stroke: var(--icon-badge-stroke);
+    }
+  }
+
+  /* #endregion */
+}

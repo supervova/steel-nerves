@@ -1,0 +1,24 @@
+@layer layout {
+  /* ---------------------------------------------------------------------- */
+  /* #region: LAYOUT                                                        */
+  /* ---------------------------------------------------------------------- */
+
+  .layout {
+    --layout-gutter-start: var(--size-2h);
+    --layout-gutter-end: var(--size-2h);
+
+    padding-inline: var(--layout-gutter-start) var(--layout-gutter-end);
+
+    @media (--tablet) {
+      --layout-gutter-start: var(--size-5);
+      --layout-gutter-end: var(--size-5);
+    }
+
+    @media (--laptop) {
+      --layout-gutter-start: var(--size-3);
+      --layout-gutter-end: var(--size-7);
+    }
+  }
+
+  /* #endregion */
+}

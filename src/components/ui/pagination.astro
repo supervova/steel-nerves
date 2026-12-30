@@ -1,0 +1,22 @@
+---
+interface Props {
+  pages: { href: string; label: string }[];
+  currentPage: number;
+  label?: string;
+}
+const { pages, currentPage, label = 'Страницы' } = Astro.props;
+---
+
+<nav class="pagination d-flex items-center" aria-label={label}>
+  {pages.map((page, index) =>
+    index + 1 === currentPage ? (
+      <span class="current" aria-current="page">
+        {page.label}
+      </span>
+    ) : (
+      <a class="btn-icon" href={page.href}>
+        {page.label}
+      </a>
+    )
+  )}
+</nav>

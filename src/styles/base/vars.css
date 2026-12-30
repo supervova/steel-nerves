@@ -1,0 +1,307 @@
+/* stylelint-disable comment-empty-line-before */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🎨 COLORS                                                     */
+    /* ---------------------------------------------------------------------- */
+
+    /* Base hues for semantic colors */
+    --h-cyan: 195;
+    --h-green: 150;
+    --h-red: 8;
+    --h-yellow: 45;
+
+    --s-02: 90%; /* Desaturate color by 4-10% for dark themes to maintain balance. */
+    --s-03: 32%; /* Additional saturation level for backgrounds. */
+    --s-min: 8%;
+
+    --h: 220;
+    --s: 12%;
+    --l: 45%;
+
+    /* Shared */
+    --color-brand: hsl(var(--h) var(--s) var(--l));
+
+    --color-dark-max: hsl(var(--h) var(--s-min) 10%);
+    --color-light-max: hsl(var(--h) var(--s-min) 97%);
+
+    --color-text-dark: rgb(0 0 0 / 0.87);
+    --color-text-02-dark: rgb(0 0 0 / 0.6);
+    --color-text-03-dark: rgb(0 0 0 / 0.38);
+    --color-border-dark: rgb(0 0 0 / 0.08);
+
+    --color-text-light: hsl(0 0% 100% / 0.87);
+    --color-text-02-light: hsl(0 0% 100% / 0.6);
+    --color-text-03-light: hsl(0 0% 100% / 0.38);
+    --color-border-light: hsl(0 0% 100% / 0.08);
+
+    --color-bg-alpha: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    --color-bg-02-alpha: color-mix(in srgb, var(--color-bg-02) 92%, transparent);
+
+    /* Shadow base color and opacity */
+    --color-shadow: var(--h) var(--s-min) 8%;
+    --color-shadow-inner-glow: hsl(0 0% 100% / 0.07);
+
+    --shadow-opacity-ring: 0.06;
+    --shadow-opacity: 0.08;
+
+    /* Background gradient patch */
+    --color-bg-patch:
+      var(--color-bg), hsl(from var(--color-bg) h s l / 0.9) 16%,
+      hsl(from var(--color-bg) h s l / 0.8) 32%, hsl(from var(--color-bg) h s l / 0.6) 48%,
+      hsl(from var(--color-bg) h s l / 0.4) 56%, hsl(from var(--color-bg) h s l / 0.2) 72%,
+      hsl(from var(--color-bg) h s l / 0.05) 80%, hsl(from var(--color-bg) h s l / 0);
+
+    /* Scroll */
+    --color-scroll-thumb: color-mix(in srgb, var(--color-text-03) 80%, transparent);
+    --color-scroll-track: transparent;
+
+    /* Backdrop filters */
+    --backdrop-glass: blur(12px);
+    --backdrop-blur-min: blur(6px);
+
+    /* Visual adjustments */
+    --filter-brightness-up: brightness(1.16);
+    --filter-brightness-down: brightness(0.84);
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🥁 RHYTHM & SPACING                                           */
+    /* ---------------------------------------------------------------------- */
+
+    --size-1: 8px;
+    --size-half: calc(var(--size-1) * 0.5); /* 4px */
+    --size-1h: calc(var(--size-1) * 1.5); /* 12px */
+    --size-2: calc(var(--size-1) * 2); /* 16px */
+    --size-2h: calc(var(--size-1) * 2.5); /* 20px */
+    --size-3: calc(var(--size-1) * 3); /* 24px */
+    --size-4: calc(var(--size-1) * 4); /* 32px */
+    --size-5: calc(var(--size-1) * 5); /* 40px */
+    --size-6: calc(var(--size-1) * 6); /* 48px */
+    --size-7: calc(var(--size-1) * 7); /* 56px */
+    --size-8: calc(var(--size-1) * 8); /* 64px */
+
+    /* Body copy line height */
+    --spacer-sm: var(--size-2);
+    --spacer: var(--size-3);
+
+    /* Section vertical paddings or margins */
+    --spacer-xl: var(--size-8);
+
+    --gap: var(--size-2h);
+    --gap-lg: var(--size-4);
+
+    @media (--tablet) {
+      --spacer-xl: calc(var(--spacer) * 5);
+
+      --gap: var(--size-3);
+    }
+
+    @media (--tablet-l) {
+      --gap: var(--size-4);
+    }
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🔤 TYPOGRAPHY                                                 */
+    /* ---------------------------------------------------------------------- */
+
+    /* Font stacks */
+    --font-family-emoji:
+      'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-family-sans: -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-mono:
+      ui-monospace, SFMono-Regular, Monaco, Consolas, 'Andale Mono', monospace,
+      var(--font-family-emoji);
+    --font-family-base: var(--font-family-sans), var(--font-family-emoji);
+    --font-family-titles: var(--font-family-base);
+
+    --font-weight-base: 400;
+    --font-weight-strong: 500;
+
+    /* Mobile first; pxtorem will convert px values */
+    --font-size-display: 34px;
+    --font-weight-display: var(--font-weight-base);
+    --letter-spacing-display: 0;
+    --line-height-display: calc(40 / 34);
+
+    --font-size-title: 28px;
+    --font-weight-title: var(--font-weight-base);
+    --letter-spacing-title: 0;
+    --line-height-title: calc(32 / 28);
+
+    --font-size-h2: 22px;
+    --font-weight-h2: var(--font-weight-base);
+    --letter-spacing-h2: 0;
+    --line-height-h2: calc(24 / 22);
+
+    --font-size-h3: var(--font-size-base);
+    --font-weight-h3: var(--font-weight-strong);
+    --letter-spacing-h3: var(--letter-spacing-base);
+    --line-height-h3: var(--line-height-base);
+
+    --font-size-base: 17px;
+    --letter-spacing-base: 0;
+    --line-height-base: calc(24 / 17);
+
+    --font-size-body-sm: 15px;
+    --font-weight-body-sm: 400;
+    --letter-spacing-body-sm: 0;
+    --line-height-body-sm: calc(20 / 15);
+
+    --font-size-caption: 12px;
+    --font-weight-caption: 400;
+    --letter-spacing-caption: 0.2px;
+    --line-height-caption: calc(16 / 12);
+
+    --letter-spacing-caps: 0.5px;
+
+    @media (--tablet) {
+      --font-size-title: 48px;
+      --font-weight-title: 350;
+      --letter-spacing-title: -0.5px;
+      --line-height-title: calc(56 / 48);
+
+      --font-size-display: var(--font-size-title);
+      --font-weight-display: var(--font-weight-title);
+      --letter-spacing-display: var(--letter-spacing-title);
+      --line-height-display: var(--line-height-title);
+
+      --font-size-h2: 32px;
+      --line-height-h2: calc(40 / 32);
+
+      --font-size-h3: 24px;
+      --line-height-h3: calc(32 / 24);
+    }
+
+    @media (--tablet-l) {
+      --font-size-display: 64px;
+      --line-height-display: calc(72 / 64);
+    }
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🏗️ SHAPE & ELEVATION                                          */
+    /* ---------------------------------------------------------------------- */
+
+    --sqrl-factor: 1;
+
+    --radius-xs: calc(var(--size-half) * var(--sqrl-factor));
+    --radius-sm: calc(var(--size-1) * var(--sqrl-factor));
+    --radius-base: calc(var(--size-1h) * var(--sqrl-factor));
+    --radius-md: calc(var(--size-2) * var(--sqrl-factor));
+    --radius-lg: calc(var(--size-3) * var(--sqrl-factor));
+    --radius-xl: calc(var(--size-4) * var(--sqrl-factor));
+    --radius-pill: 100vmax;
+
+    @supports (corner-shape: squircle) {
+      /* Compensate for the squircle's optical curvature. */
+      --sqrl-factor: 1.841;
+    }
+
+    --border-width: 1px;
+
+    --shadow-z1:
+      0 0 0.5px 1px inset var(--color-shadow-inner-glow),
+      0 0 0 1px hsl(var(--color-shadow) / var(--shadow-opacity-ring)),
+      0 1px 2px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 2px 4px -1px hsl(var(--color-shadow) / var(--shadow-opacity));
+
+    --shadow-z2:
+      0 0 0.5px 1px inset var(--color-shadow-inner-glow),
+      0 0 0 1px hsl(var(--color-shadow) / var(--shadow-opacity-ring)),
+      0 2px 4px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 6px 12px -2px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 14px 28px -4px hsl(var(--color-shadow) / var(--shadow-opacity));
+
+    --shadow-z3:
+      0 0 0.5px 1px inset var(--color-shadow-inner-glow),
+      0 0 0 1px hsl(var(--color-shadow) / var(--shadow-opacity-ring)),
+      0 3px 6px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 8px 16px -2px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 18px 36px -4px hsl(var(--color-shadow) / var(--shadow-opacity)),
+      0 30px 60px -4px hsl(var(--color-shadow) / var(--shadow-opacity));
+
+    --z-sticky: 10;
+    --z-fixed: 20;
+    --z-fab: 30;
+    --z-popover: 40;
+    --z-tooltip: 50;
+    --z-drawer: 70;
+    --z-modal: 80;
+    --z-notification: 80;
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 📐 LAYOUT DIMENSIONS                                          */
+    /* ---------------------------------------------------------------------- */
+
+    --width-xs: 200px;
+    --width-sm: 272px;
+    --width-base: 320px;
+    --width-md: 448px;
+    --width-lg: 544px;
+    --width-xl: 720px;
+    --width-xxl: 1272px;
+    --width-container: 1040px;
+
+    --width-prose: 70ch;
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🏃‍♀️ MOTION                                                     */
+    /* ---------------------------------------------------------------------- */
+
+    --duration-fast: 0.1s;
+    --duration-base: 0.2s;
+    --duration-slow: 0.4s;
+    --duration-slower: 0.8s;
+    --duration-slowest: 1.2s;
+
+    --easing-base: cubic-bezier(
+      0.2,
+      0,
+      0.38,
+      0.9
+    ); /* form of easing-in-out; apple-style: (0.4, 0, 0.25, 1) */
+    --easing-out: cubic-bezier(0.2, 0, 1, 0.9); /* form of ease-in; slow start → acceleration */
+    --easing-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* #endregion */
+
+    /* ---------------------------------------------------------------------- */
+    /* #region: 🧩 COMPONENTS                                                 */
+    /* ---------------------------------------------------------------------- */
+
+    --button-height: var(--size-7);
+    --button-padding-y: 1px;
+    --button-padding-x-start: var(--size-2h);
+    --button-padding-x-end: var(--size-2h);
+
+    --input-height: 54px;
+    --input-padding-x: var(--size-2);
+    --input-padding-x-icon: var(--size-1h);
+    --input-radius: var(--radius-base);
+
+    --padding-x-md: var(--size-2);
+    --padding-x-xl: var(--size-2h);
+
+    @media (--phone-l) {
+      --padding-x-xl: var(--spacer);
+    }
+
+    @media (--tablet) {
+      --padding-x-md: var(--spacer);
+      --padding-x-xl: var(--size-5);
+    }
+
+    /* #endregion */
+  }
+}

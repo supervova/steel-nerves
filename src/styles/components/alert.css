@@ -1,0 +1,92 @@
+@layer components.ui {
+  /* ------------------------------------------------------------------------ */
+  /* #region: BASE                                                            */
+  /* ------------------------------------------------------------------------ */
+
+  .alert {
+    --alert-bg: var(--color-bg-02);
+    --alert-badge-color: var(--color-brand);
+    --alert-color: inherit;
+    --alert-padding-x: var(--size-2h);
+    --alert-padding-y: var(--size-2h);
+    --alert-radius: var(--radius-lg);
+
+    background-color: var(--alert-bg);
+    border-radius: var(--alert-radius);
+    color: var(--alert-color);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: var(--alert-padding-y) var(--alert-padding-x);
+    position: relative;
+
+    @media (--tablet) {
+      --alert-padding-x: var(--size-3);
+      --alert-padding-y: var(--size-3);
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: CHILDREN                                                        */
+  /* ------------------------------------------------------------------------ */
+
+  @scope (.alert) {
+    h2,
+    h3 {
+      color: inherit;
+      margin: var(--size-2) 0 0;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .icon-badge {
+      background-color: var(--alert-badge-color);
+      width: var(--size-5);
+      height: var(--size-5);
+    }
+
+    .icon {
+      --icon-stroke: var(--alert-icon-stroke, var(--color-text-light));
+    }
+
+    .btn-close {
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+      z-index: 1;
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: MODIFIERS                                                       */
+  /* ------------------------------------------------------------------------ */
+
+  .alert-positive {
+    --alert-badge-color: var(--color-positive);
+    --alert-bg: var(--color-bg-positive);
+    --alert-color: var(--color-text-positive);
+    --alert-icon-stroke: var(--color-text-02-positive);
+  }
+
+  .alert-warning {
+    --alert-badge-color: var(--color-warning);
+    --alert-bg: var(--color-bg-warning);
+    --alert-color: var(--color-text-warning);
+    --alert-icon-stroke: var(--color-text-02-warning);
+  }
+
+  .alert-negative {
+    --alert-badge-color: var(--color-negative);
+    --alert-bg: var(--color-bg-negative);
+    --alert-color: var(--color-text-negative);
+    --alert-icon-stroke: var(--color-text-02-negative);
+  }
+
+  /* #endregion */
+}

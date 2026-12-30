@@ -1,0 +1,28 @@
+{
+  "legacyMarkers": [
+    "ch-to-ru",
+    "7361218",
+    "g-8seqth35m8",
+    "ua-23807240-1",
+    "ghktwwuvsq",
+    "+78123095464",
+    "+7 (812) 309-54-64",
+    "+74956680828",
+    "+7 (495) 668-08-28",
+    "+8613914568711",
+    "+86 139 1456 8711",
+    "mail@chtoru.com",
+    "info@chtoru.com",
+    "m190rux9",
+    "supervova",
+    "mos-metal",
+    "sergey-sharay"
+  ],
+  "placeholderExampleDirectories": [
+    ".agents/skills/agent-ops/references/library",
+    ".agents/skills/design-ops/references/library",
+    ".agents/skills/engineering-ops/references/library",
+    ".agents/skills/product-ops/references/library",
+    ".agents/skills/writing-ops/references/library"
+  ]
+}

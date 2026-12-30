@@ -1,0 +1,25 @@
+@layer components.form {
+  /* -------------------------------------------------------------------------- */
+  /* #region: BASE                                                              */
+  /* -------------------------------------------------------------------------- */
+
+  .form-field {
+    &.is-invalid {
+      --field-border-color: var(--color-negative);
+    }
+  }
+
+  /* #endregion */
+
+  /* -------------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                          */
+  /* -------------------------------------------------------------------------- */
+
+  @scope (.form-field.is-invalid) {
+    :where(input, textarea)[aria-invalid='true'] {
+      --field-border-color: var(--color-negative);
+    }
+  }
+
+  /* #endregion */
+}

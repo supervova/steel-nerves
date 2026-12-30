@@ -1,0 +1,159 @@
+@layer base {
+  :root {
+    --grid-min-width: 132px;
+    --grid-cols-12: repeat(12, minmax(0, 1fr));
+    --grid-cols-auto: repeat(auto-fit, minmax(0, max-content));
+    --grid-cols-equal: repeat(auto-fit, minmax(var(--grid-min-width), 1fr));
+  }
+}
+
+@layer layout {
+  /* ------------------------------------------------------------------------ */
+  /* #region: ROW                                                             */
+  /* ------------------------------------------------------------------------ */
+
+  .row {
+    --row-columns: 1;
+    --row-gap: var(--size-2);
+
+    display: grid;
+    gap: var(--row-gap);
+
+    @media (--tablet) {
+      --row-columns: 2;
+      --row-gap: var(--spacer);
+
+      grid-template-columns: repeat(var(--row-columns), 1fr);
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: GRID                                                            */
+  /* ------------------------------------------------------------------------ */
+
+  .grid {
+    @mixin grid-base;
+
+    @media (--tablet) {
+      --grid-columns: var(--grid-cols-equal);
+    }
+  }
+
+  .tablet-l\:grid {
+    @mixin grid-base;
+
+    @media (--tablet-l) {
+      --grid-columns: var(--grid-cols-equal);
+    }
+  }
+
+  .grid-12 {
+    @media (--tablet) {
+      --grid-columns: var(--grid-cols-12);
+    }
+  }
+
+  .grid-max-content {
+    @media (--tablet) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      width: max-content;
+    }
+  }
+
+  .grid-center {
+    @media (--tablet) {
+      --grid-columns: var(--grid-cols-auto);
+      justify-content: center;
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: COLUMNS                                                         */
+  /* ------------------------------------------------------------------------ */
+
+  .col {
+    grid-column: 1 / -1;
+  }
+
+  .col-1 {
+    grid-column: auto / span 1;
+  }
+
+  .col-2 {
+    grid-column: auto / span 2;
+  }
+
+  .col-3 {
+    grid-column: auto / span 3;
+  }
+
+  .col-4 {
+    grid-column: auto / span 4;
+  }
+
+  .col-start-1 {
+    grid-column-start: 1;
+  }
+
+  .col-start-2 {
+    grid-column-start: 2;
+  }
+
+  .col-start-3 {
+    grid-column-start: 3;
+  }
+
+  @media (--tablet) {
+    .tablet\:col-1 {
+      grid-column: auto / span 1;
+    }
+
+    .tablet\:col-2 {
+      grid-column: auto / span 2;
+    }
+
+    .tablet\:col-3 {
+      grid-column: auto / span 3;
+    }
+
+    .tablet\:col-4 {
+      grid-column: auto / span 4;
+    }
+
+    .tablet\:col-5 {
+      grid-column: auto / span 5;
+    }
+
+    .tablet\:col-6 {
+      grid-column: auto / span 6;
+    }
+
+    .tablet\:col-7 {
+      grid-column: auto / span 7;
+    }
+
+    .tablet\:col-8 {
+      grid-column: auto / span 8;
+    }
+
+    .tablet\:col-9 {
+      grid-column: auto / span 9;
+    }
+
+    .tablet\:col-10 {
+      grid-column: auto / span 10;
+    }
+
+    .tablet\:col-11 {
+      grid-column: auto / span 11;
+    }
+  }
+
+  /* #endregion */
+}

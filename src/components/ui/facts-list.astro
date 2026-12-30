@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: ReadonlyArray<{ value: string; label: string }>;
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={['facts-list', className]}>
+  {items.map(({ value, label }) => (
+    <li>
+      <strong class="h3 mb-0">{value}</strong>
+      <span class="d-block text-xs text-02">{label}</span>
+    </li>
+  ))}
+</ul>

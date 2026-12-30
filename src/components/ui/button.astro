@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './icon.astro';
+
+type Props = {
+  icon?: string;
+  iconPosition?: 'start' | 'end';
+} & ((HTMLAttributes<'button'> & { href?: never }) | (HTMLAttributes<'a'> & { href: string }));
+
+const { href, icon, iconPosition = 'start', class: className, ...attributes } = Astro.props;
+---
+
+{href !== undefined ? (
+  <a {...attributes} href={href} class:list={['btn', className]}>
+    {icon && iconPosition === 'start' && <Icon name={icon} />}
+    <slot />
+    {icon && iconPosition === 'end' && <Icon name={icon} />}
+  </a>
+) : (
+  <button {...attributes} type={Astro.props.type ?? 'button'} class:list={['btn', className]}>
+    {icon && iconPosition === 'start' && <Icon name={icon} />}
+    <slot />
+    {icon && iconPosition === 'end' && <Icon name={icon} />}
+  </button>
+)}

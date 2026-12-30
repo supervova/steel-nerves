@@ -1,0 +1,99 @@
+@layer components.ui {
+  /* ---------------------------------------------------------------------- */
+  /* #region: BASE                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  /* Section header: eyebrow and title on the left, an optional lead on the right.
+     Extend it with --section-head-gap (space below the header). */
+  .section-head {
+    --section-head-eyebrow-gap: var(--size-2);
+    --section-head-gap: 44px;
+    --section-head-lead-gap: var(--size-1);
+
+    margin-bottom: var(--section-head-gap);
+
+    @media (--tablet) {
+      --section-head-eyebrow-gap: var(--size-1h);
+      --section-head-lead-gap: var(--size-1h);
+    }
+
+    @media (--tablet-l) {
+      --section-head-gap: var(--size-5);
+
+      display: grid;
+      align-items: end;
+      align-items: last baseline;
+      gap: var(--size-2);
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  @scope (.section-head) {
+    hgroup {
+      @media (--tablet-l) {
+        grid-column: span 7;
+      }
+    }
+
+    .eyebrow {
+      margin-bottom: var(--section-head-eyebrow-gap);
+    }
+
+    h2 {
+      @mixin text-format h2;
+
+      margin: 0;
+    }
+
+    /* Line breaks: stacked on phone, after the dash from tablet up */
+    .wrap-phone {
+      @media (--tablet) {
+        display: none;
+      }
+    }
+
+    .wrap-tablet {
+      display: none;
+
+      @media (--tablet) {
+        display: inline;
+      }
+    }
+
+    /* Only on tablet portrait (768-1023px) */
+    .wrap-tablet-p {
+      display: none;
+
+      @media (--tablet-p-only) {
+        display: inline;
+      }
+    }
+
+    /* Only from the desktop layout */
+    .wrap-desktop {
+      display: none;
+
+      @media (--tablet-l) {
+        display: inline;
+      }
+    }
+
+    .lead {
+      color: var(--color-text-02);
+      margin: var(--section-head-lead-gap) 0 0;
+
+      @media (--tablet-l) {
+        grid-column: span 5;
+        margin-top: 0;
+      }
+    }
+  }
+
+  /* #endregion */
+}

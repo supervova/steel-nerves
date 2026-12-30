@@ -1,0 +1,94 @@
+@layer content {
+  /* ------------------------------------------------------------------------ */
+  /* #region: RESET ADD-ON                                                    */
+  /* ------------------------------------------------------------------------ */
+
+  :where(:focus-visible) {
+    scroll-padding-bottom: var(--scroll-padding-end, 8vh);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: LISTS                                                           */
+  /* ------------------------------------------------------------------------ */
+
+  nav ul,
+  .list-unstyled,
+  .list-inline {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0;
+
+    & > li::before {
+      content: none;
+    }
+  }
+
+  .list-inline li {
+    display: inline-block;
+    margin-inline-end: var(--size-half);
+    padding: 0;
+
+    &:last-child {
+      margin-inline-end: 0;
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: INLINE                                                          */
+  /* ------------------------------------------------------------------------ */
+
+  mark {
+    background: var(--color-bg-warning);
+    border-radius: var(--radius-xs);
+    color: var(--color-text-warning);
+    margin-inline: 2px;
+    padding: 2px var(--size-half);
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: PROSE                                                           */
+  /* ------------------------------------------------------------------------ */
+
+  .prose {
+    line-break: auto;
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
+  }
+
+  @scope (.prose) {
+    /* Hyphenation in body text */
+    :where(p, li, dd, dt, td) {
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
+
+    /* Reset for headline utilities */
+    :where(.h1, .h2, .h3, .h4) {
+      hyphens: manual;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    /* Long tokens in text */
+    :is(a, code, kbd) {
+      overflow-wrap: anywhere;
+    }
+
+    :is(pre, code) {
+      hyphens: none;
+    }
+  }
+
+  /* #endregion */
+}

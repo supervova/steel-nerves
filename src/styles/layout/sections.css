@@ -1,0 +1,20 @@
+@layer layout {
+  /* -------------------------------------------------------------------------- */
+  /* #region: SECTION SPACING                                                   */
+  /* -------------------------------------------------------------------------- */
+
+  .section + .section {
+    margin-top: var(--spacer-xl);
+  }
+
+  .section-bg {
+    padding-top: var(--spacer-xl);
+    padding-bottom: var(--spacer-xl);
+  }
+
+  .section-bg + .section-bg {
+    margin-top: 0;
+  }
+
+  /* #endregion */
+}

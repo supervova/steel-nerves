@@ -1,0 +1,31 @@
+---
+import Icon from './icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  class?: string;
+  headerClass?: string;
+}
+const { id, title, subtitle, class: className, headerClass } = Astro.props;
+---
+
+<dialog class:list={['modal', className]} id={`modal-${id}`} aria-labelledby={`${id}-title`} aria-describedby={subtitle ? `${id}-subtitle` : undefined} data-default-title={title} data-default-subtitle={subtitle ?? ''} tabindex="-1">
+  <div class="body">
+    <div class="content">
+      <hgroup class={headerClass}>
+        <h2 id={`${id}-title`} data-modal-heading>
+          {title}
+        </h2>
+        <p id={`${id}-subtitle`} data-modal-subheading hidden={!subtitle}>
+          {subtitle}
+        </p>
+      </hgroup>
+      <slot />
+    </div>
+    <button class="btn-close" type="button" aria-label="Закрыть" data-modal-close>
+      <Icon name="icon-plus" class="icon icon-sm" />
+    </button>
+  </div>
+</dialog>

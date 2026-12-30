@@ -1,0 +1,28 @@
+@layer components.ui {
+  .chip {
+    --chip-bg: var(--color-brand-min);
+    --chip-icon-size: 20px;
+    --chip-icon-stroke: var(--color-brand);
+    --chip-padding-y: 6px;
+
+    background: var(--chip-bg);
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--size-1);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+    padding: var(--chip-padding-y) var(--size-1h) var(--chip-padding-y) var(--chip-padding-y);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @scope (.chip) {
+    svg {
+      --icon-size: var(--chip-icon-size);
+      --icon-stroke: var(--chip-icon-stroke);
+    }
+  }
+}

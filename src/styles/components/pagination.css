@@ -1,0 +1,51 @@
+@layer components.ui {
+  /* -------------------------------------------------------------------------- */
+  /* #region: BASE                                                              */
+  /* -------------------------------------------------------------------------- */
+
+  .pagination {
+    --pagination-size: 28px;
+
+    justify-content: flex-end;
+    margin-top: var(--size-6);
+
+    @media (--tablet) {
+      --pagination-size: var(--size-5);
+
+      gap: var(--size-half);
+    }
+  }
+
+  /* #endregion */
+
+  /* -------------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                          */
+  /* -------------------------------------------------------------------------- */
+
+  @scope (.pagination) {
+    a,
+    button {
+      --button-bg: transparent;
+      --button-height: var(--pagination-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    span {
+      background: var(--color-fill);
+      border-radius: var(--radius-pill);
+      display: grid;
+      font-size: var(--font-size-caption);
+      place-items: center;
+      width: var(--pagination-size);
+      height: var(--pagination-size);
+    }
+
+    .ellipsis {
+      background: transparent;
+    }
+  }
+
+  /* #endregion */
+}

@@ -1,0 +1,60 @@
+@layer content {
+  /* ------------------------------------------------------------------------ */
+  /* #region: FIGURES AND IFRAMES                                             */
+  /* ------------------------------------------------------------------------ */
+
+  iframe,
+  img,
+  video {
+    border-style: none;
+  }
+
+  figure {
+    display: grid;
+    gap: var(--size-2);
+    margin: var(--figure-margin, 0);
+  }
+
+  /* Image boxes extending beyond the text column width */
+  .figure-wide {
+    position: relative;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    margin-top: var(--size-5);
+    margin-bottom: var(--size-5);
+
+    /* Max width: 960px or (viewport width minus page padding), whichever is smaller */
+    width: min(960px, calc(100vw - var(--sidenav-area, 0px) - 2 * var(--padding-x-xl)));
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: IMAGES, VIDEO, SVG                                              */
+  /* ------------------------------------------------------------------------ */
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  /* Images without a class are block-level; add a class if you need inline ones */
+  img:not([class]),
+  figure img {
+    display: block;
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: UTILS                                                           */
+  /* ------------------------------------------------------------------------ */
+
+  /* Inset border over an image or media element */
+  .border {
+    outline: 1px solid var(--color-border-dark);
+    outline-offset: -1px;
+  }
+
+  /* #endregion */
+}

@@ -1,0 +1,115 @@
+@layer components.sections {
+  /* ---------------------------------------------------------------------- */
+  /* #region: BASE                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  /* Phone: one column. Tablet: two columns. Desktop: four columns. */
+  .section-stats {
+    --stats-label-width: 208px;
+
+    margin-top: var(--size-8);
+
+    @media (--tablet) {
+      --stats-label-width: none;
+    }
+
+    @media (--tablet-l) {
+      --stats-label-width: 176px;
+
+      margin-top: var(--size-8);
+    }
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  @scope (.section-stats) {
+    ul {
+      display: grid;
+      grid-template-columns: 1fr;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      @media (--tablet) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (--tablet-l) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: var(--size-3) var(--size-2);
+      position: relative;
+
+      &::before {
+        content: '';
+      }
+
+      &:nth-child(n + 2) {
+        border-top: var(--border-width) solid var(--color-border);
+      }
+
+      @media (--tablet) {
+        &:nth-child(2) {
+          border-top: 0;
+        }
+
+        &:nth-child(even) {
+          border-inline-start: var(--border-width) solid var(--color-border);
+        }
+      }
+
+      @media (--tablet-l) {
+        padding: var(--size-4) var(--size-2) var(--size-2h);
+
+        &:nth-child(n) {
+          border: 0;
+        }
+
+        /* Divider between the last two cells */
+        &:nth-child(4)::before {
+          background: var(--color-border-dark);
+          content: '';
+          position: absolute;
+          top: var(--size-4);
+          inset-inline-start: 0;
+          width: var(--border-width);
+          height: 104px;
+        }
+      }
+    }
+
+    strong {
+      font-size: var(--size-4);
+      font-weight: var(--font-weight-base);
+      line-height: var(--size-5);
+    }
+
+    /* Small unit labels around a figure. */
+    .unit {
+      @mixin text-format h3;
+
+      line-height: 1;
+    }
+
+    li > span {
+      @mixin text-format body-sm;
+
+      color: var(--color-text-02);
+      margin-top: var(--size-2);
+      max-width: var(--stats-label-width);
+    }
+  }
+
+  /* #endregion */
+}

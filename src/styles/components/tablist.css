@@ -1,0 +1,96 @@
+@layer components.ui {
+  /* ---------------------------------------------------------------------- */
+  /* #region: BASE                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  /* Shared pill-style switcher for tabs, views and single-choice options */
+  .tablist {
+    --tablist-bg: var(--color-fill);
+    --tablist-bg-active: color-mix(in srgb, var(--color-light-max) 40%, transparent);
+
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  @scope (.tablist) {
+    legend {
+      @mixin text-format caption;
+
+      color: var(--color-text-02);
+      line-height: 1;
+      margin-bottom: var(--size-1);
+      padding: 0;
+    }
+
+    div {
+      background: var(--tablist-bg);
+      border-radius: var(--radius-pill);
+      display: grid;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      padding: var(--size-half);
+    }
+
+    label {
+      cursor: pointer;
+      display: flex;
+      position: relative;
+      margin: 0;
+    }
+
+    input {
+      appearance: none;
+      cursor: pointer;
+      margin: 0;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    label > span {
+      @mixin text-format body-sm;
+
+      --padding-top-body-sm: 0;
+      --padding-bottom-body-sm: 0;
+
+      border-radius: var(--radius-pill);
+      color: var(--color-text-02);
+      display: block;
+      line-height: var(--size-5);
+      pointer-events: none;
+      text-align: center;
+      transition:
+        background-color var(--duration-fast) var(--easing-base),
+        color var(--duration-fast) var(--easing-base);
+      width: 100%;
+      height: var(--size-5);
+    }
+
+    input:checked + span {
+      background: var(--tablist-bg-active);
+      color: var(--color-text);
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    @media (--can-hover) {
+      input:not(:checked):hover + span {
+        color: var(--color-text);
+      }
+    }
+  }
+
+  /* #endregion */
+}

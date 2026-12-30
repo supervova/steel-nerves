@@ -1,0 +1,165 @@
+@layer base {
+  /* ------------------------------------------------------------------------ */
+  /* #region: CONTAINERS                                                      */
+  /* ------------------------------------------------------------------------ */
+
+  .form,
+  form {
+    --field-bg: var(--color-fill-tint);
+    --field-bg-disabled: var(--color-bg-02);
+    --field-border-color: var(--color-border);
+    --field-fg-disabled: var(--color-text-03);
+    --field-flow-gap: var(--size-2);
+    --field-padding-x: var(--input-padding-x);
+    --field-padding-y: 11px;
+    --field-radius: var(--input-radius);
+
+    position: relative;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+
+    &:not(:last-child) {
+      margin-bottom: var(--size-6);
+    }
+  }
+
+  legend {
+    font-weight: var(--font-weight-strong);
+    overflow-wrap: anywhere;
+    margin-bottom: var(--size-1);
+  }
+
+  label {
+    color: var(--color-text);
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--size-half);
+  }
+
+  :is(form, .form) {
+    > :is(p, div:not([class])),
+    :where(.grid) > p {
+      margin-top: 0;
+      margin-bottom: var(--field-flow-gap);
+      padding: 0;
+      position: relative;
+    }
+  }
+
+  /* #endregion */
+
+  /* -------------------------------------------------------------------------- */
+  /* #region: INPUTS                                                            */
+  /* -------------------------------------------------------------------------- */
+
+  :--text-field {
+    @mixin text-format base;
+
+    appearance: none;
+    background-color: var(--field-bg);
+    border: var(--border-width) solid var(--field-border-color);
+    border-radius: var(--field-radius);
+    color: var(--color-text);
+    display: block;
+    font-family: inherit;
+    margin: 0;
+    padding: var(--field-padding-y) var(--field-padding-x);
+    transition: border-color var(--duration-fast) var(--easing-base);
+    width: 100%;
+    height: calc(var(--input-height) + var(--border-width) * 2);
+
+    &::placeholder {
+      color: var(--color-text-03);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      --field-border-color: var(--color-focus);
+
+      outline: 2px solid var(--color-focus);
+      outline-offset: 0;
+    }
+
+    &:user-invalid {
+      --field-border-color: var(--color-negative);
+    }
+
+    @media (--can-hover) {
+      &:hover:not(:focus-visible) {
+        --field-border-color: var(--color-border-bold);
+      }
+    }
+
+    &:disabled {
+      background-color: var(--field-bg-disabled);
+      color: var(--field-fg-disabled);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  textarea {
+    padding-top: var(--size-2);
+    padding-bottom: var(--size-2);
+    resize: vertical;
+    height: auto;
+    min-height: 120px;
+  }
+
+  select:not([multiple]) {
+    background-image: var(--icon-chevron-down);
+    background-position: center right var(--size-1);
+    background-repeat: no-repeat;
+    background-size: var(--spacer);
+    padding-inline-end: var(--size-6);
+    overflow-x: clip;
+
+    /* Hide arrow icon in IE browsers */
+    &::-ms-expand {
+      display: none;
+    }
+  }
+
+  [type='checkbox'],
+  [type='radio'] {
+    cursor: pointer;
+    margin-inline-end: var(--size-1);
+    vertical-align: text-bottom;
+    width: var(--size-2h);
+    height: var(--size-2h);
+  }
+
+  [type='checkbox'] + label,
+  [type='radio'] + label {
+    cursor: pointer;
+    display: inline-block;
+    margin-inline-start: var(--size-1);
+    vertical-align: middle;
+  }
+
+  label:has(> [type='checkbox']),
+  label:has(> [type='radio']) {
+    @mixin text-format base;
+
+    color: var(--color-text-02);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--size-1h);
+  }
+
+  /* #endregion */
+
+  /* -------------------------------------------------------------------------- */
+  /* #region: FEEDBACK                                                          */
+  /* -------------------------------------------------------------------------- */
+
+  [data-request-status] {
+    text-align: center;
+  }
+
+  /* #endregion */
+}

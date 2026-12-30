@@ -1,0 +1,83 @@
+@layer utils {
+  /* ------------------------------------------------------------------------ */
+  /* #region: KEYFRAMES                                                       */
+  /* ------------------------------------------------------------------------ */
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes full-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: ENTER ANIMATION                                                 */
+  /* ------------------------------------------------------------------------ */
+
+  [data-anim-enter].is-anim-ready {
+    --anim-x: 0;
+    --anim-y: 16vh;
+    --anim-scale: 1;
+    --anim-delay: 0ms;
+    --duration: var(--duration-slower);
+
+    opacity: 0;
+    transform: translate(var(--anim-x), var(--anim-y)) scale(var(--anim-scale));
+    transition-delay: var(--anim-delay);
+    transition-duration: var(--duration);
+    transition-property: opacity, transform;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    transition-timing-function: var(--easing-base);
+  }
+
+  [data-anim-enter].is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim-enter].is-anim-ready {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* #endregion */
+
+  /* ------------------------------------------------------------------------ */
+  /* #region: VIEW TRANSITIONS API                                            */
+  /* ------------------------------------------------------------------------ */
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+      animation: var(--duration-base) var(--easing-base) both fade-out;
+    }
+
+    ::view-transition-new(root) {
+      animation: var(--duration-base) var(--easing-base) both fade-in;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+  }
+
+  /* #endregion */
+}

@@ -1,0 +1,93 @@
+@layer base {
+  [data-theme='light'],
+  :root:not([data-theme='dark']) {
+    /* ------------------------------------------------------------------------ */
+    /* #region: BRAND                                                           */
+    /* ------------------------------------------------------------------------ */
+
+    --color-brand-darker: hsl(var(--h) var(--s) 32%);
+    --color-brand-dark: hsl(var(--h) var(--s) 40%);
+    --color-brand-shade: hsl(var(--h) var(--s) 47%);
+
+    --color-brand-tint: hsl(var(--h) var(--s) 67%);
+    --color-brand-light: hsl(var(--h) var(--s) 86%);
+    --color-brand-lighter: hsl(var(--h) var(--s) 94%);
+    --color-brand-min: hsl(var(--h) var(--s) 98%);
+
+    --color-bg-brand: var(--color-brand-lighter);
+    --color-text-brand: var(--color-brand-darker);
+    --color-text-02-brand: var(--color-brand-shade);
+
+    --color-brand-gradient: linear-gradient(var(--color-bg-brand), var(--color-bg));
+
+    /* #endregion */
+
+    /* ------------------------------------------------------------------------ */
+    /* #region: BACKGROUNDS                                                     */
+    /* ------------------------------------------------------------------------ */
+
+    --color-bg: hsl(var(--h) var(--s-03) 94%);
+    --color-bg-02: hsl(var(--h) var(--s-03) 90%);
+    --color-bg-z1: var(--color-light-max);
+    --color-bg-z2: var(--color-bg-z1);
+    --color-bg-z3: var(--color-bg-z1);
+    --color-bg-inverse: hsl(var(--h) var(--s-min) 20%);
+
+    --color-fill: hsl(var(--h) var(--s-min) 10% / 0.03);
+    --color-fill-tint: hsl(var(--h) var(--s-min) 99% / 0.16);
+    --color-fill-interactive: var(--color-brand-tint);
+    --color-backdrop: hsl(var(--h) var(--s-min) 10% / 0.5);
+
+    /* #endregion */
+
+    /* ------------------------------------------------------------------------ */
+    /* #region: INKS                                                            */
+    /* ------------------------------------------------------------------------ */
+
+    --color-text: hsl(var(--h) var(--s-min) 20%);
+    --color-text-02: hsl(var(--h) var(--s-min) 40%);
+    --color-text-03: hsl(var(--h) var(--s-min) 51%);
+    --color-icon: var(--color-text-03);
+    --color-border-bold: hsl(var(--color-shadow) / 0.12);
+    --color-border: hsl(var(--color-shadow) / 0.08);
+
+    --color-link: var(--color-brand-dark);
+    --color-link-hover: color-mix(in oklab, var(--color-link) 85%, var(--color-light-max));
+    --color-link-visited: color-mix(in oklab, var(--color-link) 90%, var(--color-dark-max));
+    --color-code: var(--color-brand-dark);
+
+    /* #endregion */
+
+    /* ------------------------------------------------------------------------ */
+    /* #region: FEEDBACK                                                        */
+    /* ------------------------------------------------------------------------ */
+
+    --color-negative: hsl(var(--h-red) var(--s) 73%);
+    --color-bg-negative: hsl(var(--h-red) var(--s) 94%);
+    --color-text-negative: hsl(var(--h-red) var(--s) 44%);
+    --color-text-02-negative: hsl(var(--h-red) var(--s) 60%);
+
+    --color-warning: hsl(var(--h-yellow) var(--s) 46%);
+    --color-bg-warning: hsl(var(--h-yellow) var(--s) 84%);
+    --color-text-warning: hsl(var(--h-yellow) var(--s) 22%);
+    --color-text-02-warning: hsl(var(--h-yellow) var(--s) 29%);
+
+    --color-positive: hsl(var(--h-green) var(--s) 39%);
+    --color-bg-positive: hsl(var(--h-green) var(--s) 83%);
+    --color-text-positive: hsl(var(--h-green) var(--s) 25%);
+    --color-text-02-positive: hsl(var(--h-green) var(--s) 32%);
+
+    --color-focus: color-mix(in srgb, var(--color-brand) 55%, transparent);
+
+    /* #endregion */
+
+    /* ------------------------------------------------------------------------ */
+    /* #region: ICONS                                                           */
+    /* ------------------------------------------------------------------------ */
+
+    --icon-chevron-down: url('data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M6%208L10%2012L14%208%22%20stroke%3D%22black%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E%0A');
+    --icon-check: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"%3E%3Cpath d="m5 10 3 3 7-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E');
+
+    /* #endregion */
+  }
+}

@@ -1,0 +1,25 @@
+@layer components.ui {
+  /* ---------------------------------------------------------------------- */
+  /* #region: BASE                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  .eyebrow {
+    @mixin text-format caption;
+
+    --eyebrow-color: var(--color-text-brand);
+
+    color: var(--eyebrow-color);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: var(--letter-spacing-caps);
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  /* #endregion */
+}

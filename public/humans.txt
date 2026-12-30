@@ -1,0 +1,11 @@
+/* TEAM */
+Дизайнер и разработчик: Vladimir Nikishin
+Сайт: design.magic-notebook.com
+Telegram: @VladimirNikishin
+Откуда: Херцег-Нови, Черногория
+
+/* SITE */
+Язык: Русский (Russian)
+Стандарты: HTML5, CSS3, JavaScript (ES2022)
+Технологии: Astro, PostCSS, TypeScript
+Инструменты: Figma, VS Code, Codex

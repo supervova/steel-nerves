@@ -1,0 +1,137 @@
+@layer components.ui {
+  /* ---------------------------------------------------------------------- */
+  /* #region: BASE                                                          */
+  /* ---------------------------------------------------------------------- */
+
+  /* Full-screen image viewer; one shared <dialog> serves every gallery.
+     Extend it with --lightbox-bg and --lightbox-gap. */
+  .lightbox {
+    --lightbox-bg: hsl(var(--color-shadow) / 0.92);
+    --lightbox-gap: var(--size-3);
+
+    background: var(--lightbox-bg);
+    border: 0;
+    color: var(--color-text-light);
+    margin: 0;
+    opacity: 0;
+    padding: var(--size-6) var(--lightbox-gap);
+    place-items: center;
+    touch-action: pan-y pinch-zoom;
+    transition:
+      display var(--duration-base) allow-discrete,
+      opacity var(--duration-base) var(--easing-base),
+      overlay var(--duration-base) allow-discrete;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+
+    &[open] {
+      display: grid;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 0;
+    }
+
+    @media (--tablet) {
+      --lightbox-gap: calc(var(--spacer) * 3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+  }
+
+  /* #endregion */
+
+  /* ---------------------------------------------------------------------- */
+  /* #region: CHILDREN                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  @scope (.lightbox) {
+    .count {
+      @mixin text-format body-sm;
+
+      margin: 0;
+      position: absolute;
+      top: var(--size-3);
+      inset-inline-start: var(--size-3);
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      background: var(--color-light-max);
+      border-radius: var(--radius-base);
+      display: block;
+      object-fit: contain;
+      user-select: none;
+      width: auto;
+      max-width: calc(100vw - var(--lightbox-gap) * 2);
+      height: auto;
+      max-height: calc(100dvh - 96px);
+    }
+
+    /* Round controls in the corners and on the sides */
+    .btn-close,
+    .nav {
+      background: color-mix(in srgb, var(--color-light-max) 14%, transparent);
+      border: 0;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: absolute;
+      transition: background-color var(--duration-fast) var(--easing-base);
+      width: var(--size-5);
+      height: var(--size-5);
+
+      .icon {
+        --icon-stroke: var(--color-text-light);
+      }
+
+      @media (--can-hover) {
+        &:hover {
+          background: color-mix(in srgb, var(--color-light-max) 26%, transparent);
+        }
+      }
+    }
+
+    .btn-close {
+      top: var(--size-2);
+      inset-inline-end: var(--size-2);
+    }
+
+    .nav {
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    .nav-prev {
+      inset-inline-start: var(--size-2);
+
+      .icon {
+        rotate: 180deg;
+      }
+    }
+
+    .nav-next {
+      inset-inline-end: var(--size-2);
+    }
+  }
+
+  /* #endregion */
+}

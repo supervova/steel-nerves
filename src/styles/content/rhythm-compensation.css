@@ -1,0 +1,52 @@
+@layer base {
+  /* ------------------------------------------------------------------------ */
+  /* #region: BASELINE COMPENSATION                                           */
+  /* ------------------------------------------------------------------------ */
+
+  :root {
+    --padding-top-display: 0;
+    --padding-bottom-display: 0;
+
+    --padding-top-title: 1px;
+    --padding-bottom-title: 7px;
+
+    --padding-top-h2: 4px;
+    --padding-bottom-h2: 4px;
+
+    --padding-top-h3: 6px;
+    --padding-bottom-h3: 2px;
+
+    --padding-top-base: 6px;
+    --padding-bottom-base: 2px;
+
+    --padding-top-body-sm: 1px;
+    --padding-bottom-body-sm: 3px;
+
+    --padding-top-caption: 4px;
+    --padding-bottom-caption: 4px;
+
+    --padding-bottom-list: 16px;
+    --padding-bottom-li: 10px;
+
+    @media (--tablet) {
+      --padding-top-display: 3px;
+      --padding-bottom-display: 5px;
+
+      --padding-top-title: 3px;
+      --padding-bottom-title: 5px;
+
+      --padding-top-h2: 1px;
+      --padding-bottom-h2: 7px;
+
+      --padding-top-h3: 7px;
+      --padding-bottom-h3: 1px;
+    }
+
+    @media (--tablet-l) {
+      --padding-top-display: 5px;
+      --padding-bottom-display: 3px;
+    }
+  }
+
+  /* #endregion */
+}

@@ -1,0 +1,38 @@
+---
+import '../styles/main.css';
+import headingFont from '../assets/fonts/bebas-neue-cyr-bold.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  bodyClass?: string;
+  noIndex?: boolean;
+}
+const { title = 'Стальные нервы', description = 'Металлообработка и изготовление металлоконструкций с производством в Санкт-Петербурге и доставкой в Москву и Московскую область', canonical, bodyClass, noIndex = false } = Astro.props;
+const language = 'ru';
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {noIndex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="author" href="/humans.txt" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

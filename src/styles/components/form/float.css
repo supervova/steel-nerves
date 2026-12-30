@@ -1,0 +1,131 @@
+@layer components.form {
+  /* ------------------------------------------------------------------------ */
+  /* #region: FLOAT LABEL                                                     */
+  /* ------------------------------------------------------------------------ */
+
+  .form-float {
+    --float-color: var(--color-text-03);
+    --float-color-active: var(--color-text-02-brand);
+    --float-details-display: block;
+
+    --float-font-size: var(--font-size-base);
+    --float-font-size-active: var(--font-size-caption);
+    --float-line-height: var(--line-height-base);
+    --float-line-height-active: var(--line-height-caption);
+    --float-top: var(--size-2);
+    --float-top-active: var(--size-half);
+    --float-left: var(--field-padding-x);
+    --float-transition:
+      color var(--duration-base) var(--easing-base),
+      font-size var(--duration-base) var(--easing-base),
+      line-height var(--duration-base) var(--easing-base),
+      top var(--duration-base) var(--easing-base);
+
+    position: relative;
+
+    /* webkit autofill: highlight icon */
+    &:has(input:-webkit-autofill) {
+      --icon-stroke: var(--color-text-02-brand);
+    }
+  }
+
+  @scope (.form-float) {
+    input,
+    textarea {
+      padding-top: var(--size-3);
+      padding-bottom: var(--size-half);
+
+      &:focus,
+      &:focus-visible {
+        --field-border-color: var(--color-focus);
+      }
+
+      &:user-invalid {
+        --field-border-color: var(--color-negative);
+      }
+    }
+
+    label {
+      color: var(--float-color);
+      cursor: text;
+      display: block;
+      font-size: var(--float-font-size);
+      line-height: var(--float-line-height);
+      margin: 0;
+      pointer-events: none;
+      position: absolute;
+      top: var(--float-top);
+      inset-inline-start: var(--float-left);
+      transition: var(--float-transition);
+      z-index: 1;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: transparent;
+    }
+
+    .label-details {
+      display: var(--float-details-display);
+    }
+
+    /* Active label state */
+    input:focus ~ label,
+    input:not(:placeholder-shown) ~ label,
+    textarea:focus ~ label,
+    textarea:not(:placeholder-shown) ~ label {
+      --float-details-display: none;
+
+      color: var(--float-color-active);
+      font-size: var(--float-font-size-active);
+      line-height: var(--float-line-height-active);
+      top: var(--float-top-active);
+    }
+
+    /* Focus color override */
+    input:focus ~ label,
+    textarea:focus ~ label {
+      --float-color-active: var(--color-brand-darker);
+    }
+
+    /* Error state */
+    input:user-invalid ~ label,
+    input:invalid:not(:focus, :placeholder-shown) ~ label,
+    textarea:user-invalid ~ label {
+      color: var(--color-text-negative);
+    }
+
+    /* Success state */
+    input:user-valid ~ label,
+    input:valid:not(:focus, :placeholder-shown) ~ label,
+    textarea:user-valid ~ label {
+      color: var(--color-text-positive);
+    }
+
+    /* Textarea error/success color override */
+    textarea:user-invalid ~ label {
+      --float-color-active: var(--color-text-negative);
+    }
+
+    textarea:user-valid ~ label {
+      --float-color-active: var(--color-text-positive);
+    }
+
+    /* Webkit autofill: hide label to avoid overlap */
+    :has(input:-webkit-autofill:not(:focus)) label {
+      color: transparent;
+    }
+
+    /* Firefox autofill: force active label position */
+    :has(input:-moz-ui-invalid:not(output)) label {
+      --float-details-display: none;
+
+      color: var(--float-color-active);
+      font-size: var(--float-font-size-active);
+      line-height: var(--float-line-height-active);
+      top: var(--float-top-active);
+    }
+  }
+
+  /* #endregion */
+}

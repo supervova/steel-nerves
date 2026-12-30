@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type TextInputType = 'text' | 'email' | 'tel' | 'url' | 'search' | 'password' | 'number' | 'date' | 'datetime-local' | 'month' | 'week' | 'time';
+type Props = {
+  id: string;
+  name: string;
+  label: string;
+  hint?: string;
+  error?: string;
+  floating?: boolean;
+  class?: string;
+} & ((Omit<HTMLAttributes<'input'>, 'type' | 'class'> & { as?: 'input'; type?: TextInputType }) | (Omit<HTMLAttributes<'textarea'>, 'class'> & { as: 'textarea'; type?: never }));
+
+const { as = 'input', id, name, label, hint, error, floating = false, class: className, type = 'text', value, placeholder, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...attributes } = Astro.props;
+const descriptionIds = [describedBy, hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const controlPlaceholder = floating ? ' ' : placeholder;
+---
+
+<div class:list={['form-field', { 'is-invalid': Boolean(error) }, className]}>
+  <div class:list={[floating && 'form-float']}>
+    {!floating && (
+      <label for={id}>
+        <slot name="label">{label}</slot>
+      </label>
+    )}
+    {as === 'textarea' ? <textarea {...attributes} id={id} name={name} placeholder={controlPlaceholder} aria-describedby={descriptionIds} aria-invalid={error ? 'true' : invalid}>{value}</textarea> : <input {...attributes} id={id} name={name} type={type} value={value} placeholder={controlPlaceholder} aria-describedby={descriptionIds} aria-invalid={error ? 'true' : invalid} />}
+    {floating && (
+      <label for={id}>
+        <slot name="label">{label}</slot>
+      </label>
+    )}
+  </div>
+  {hint && (
+    <p class="text-sm text-02 mt-1 mb-0" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {error && (
+    <p class="text-sm text-negative mt-1 mb-0" id={`${id}-error`}>
+      {error}
+    </p>
+  )}
+</div>

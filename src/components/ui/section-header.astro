@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  title?: string;
+  eyebrow?: string;
+  lead?: string;
+  class?: string;
+}
+
+const { id, title, eyebrow, lead, class: className } = Astro.props;
+---
+
+<header class:list={['section-head', className]}>
+  <hgroup>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={id}>
+      <slot name="title">{title}</slot>
+    </h2>
+  </hgroup>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>

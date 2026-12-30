@@ -1,0 +1,19 @@
+---
+import Icon from './icon.astro';
+---
+
+<dialog class="lightbox" aria-label="Просмотр изображения" tabindex="-1">
+  <p class="count" aria-live="polite"></p>
+  <button class="btn-close" type="button" aria-label="Закрыть" data-lightbox-close>
+    <Icon name="icon-plus" class="icon icon-sm" />
+  </button>
+  <button class="nav nav-prev" type="button" aria-label="Предыдущее изображение" data-lightbox-prev>
+    <Icon name="icon-sm-chevron-right" class="icon icon-sm" />
+  </button>
+  <figure>
+    <img src="" alt="" draggable="false" />
+  </figure>
+  <button class="nav nav-next" type="button" aria-label="Следующее изображение" data-lightbox-next>
+    <Icon name="icon-sm-chevron-right" class="icon icon-sm" />
+  </button>
+</dialog>
